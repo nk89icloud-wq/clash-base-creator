@@ -141,7 +141,7 @@
       document.head.append(h('style', { textContent: b.css }));
       window.CBHOST = { api, me, signOut: out, root: app, engine: b.engine, snapshot: JSON.parse(b.data), anime };
       for (const code of [b.wiki, b.engine, b.app]) document.head.append(h('script', { textContent: code }));
-    } catch (e) { if (e.code === 'network' || e.code === 'server_error') gate('Қосымша жүктелмеді', text('Интернетті тексеріп, қайталап көріңіз.'), h('button', { textContent: 'Қайталау', onclick: open })); }
+    } catch (e) { if (e.code !== 'signed_out' && e.code !== 'not_approved') gate('Қосымша жүктелмеді', text(e.code === 'network' ? 'Интернетті тексеріп, қайталап көріңіз.' : e.code === 'no_bundle' ? 'Серверде AppBundle файлы жоқ немесе бос. Қосымша иесіне хабарлаңыз.' : 'Серверде қате шықты. Сәл кейін қайталап көріңіз. (' + (e.code || e.message) + ')'), h('button', { textContent: 'Қайталау', onclick: open })); }
   }
   if (tok.get()) { gate('Тексеріліп жатыр...'); check(); } else start();
 })();
