@@ -104,7 +104,7 @@
     if (!C.api || !C.clientId) { start('Қосымша әлі толық бапталмаған.'); return; }
     slot.replaceChildren(text('Google ашылып жатыр...'));
     try {
-      if (!window.google?.accounts?.id) await new Promise((ok, no) => document.head.append(h('script', { src: 'https://accounts.google.com/gsi/client', onload: ok, onerror: no })));
+      if (!window.google?.accounts?.id) await new Promise((ok, no) => document.head.append(h('script', { src: 'https://accounts.google.com/gsi/client?hl=kk', onload: ok, onerror: no })));
       window.google.accounts.id.initialize({ client_id: C.clientId, callback: (r) => login(r.credential), ux_mode: 'popup' });
       const b = h('div'); slot.replaceChildren(b);
       window.google.accounts.id.renderButton(b, { theme: 'filled_black', size: 'large', text: 'continue_with', locale: 'kk', width: 300 });
