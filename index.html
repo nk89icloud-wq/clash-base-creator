@@ -127,6 +127,10 @@
     if (me.status === 'approved') return open();
     const who = h('p', {}, 'Сіздің аккаунтыңыз: ', h('span', { className: 'mail', textContent: me.email })), leave = h('button', { className: 'alt', textContent: 'Басқа аккаунтпен кіру', onclick: out });
     if (me.status === 'denied') return gate('Бұл аккаунтқа рұқсат берілмеген', text('Қате болса, қосымша иесіне хабарласыңыз.'), who, leave);
+    if (me.status === 'expired') {
+      const again = h('button', { textContent: 'Қайта рұқсат сұрау', onclick: async () => { again.disabled = true; try { me = await api('request'); route(); } catch (e) { again.disabled = false; again.textContent = 'Жіберілмеді, қайталау'; } } });
+      return gate('Рұқсат уақытыңыз бітті', text('Қосымшаны әрі қарай қолдану үшін админнен қайта рұқсат сұраңыз. Сақтаған базаларыңыз өшпейді.'), who, h('div', { className: 'row' }, again, leave));
+    }
     gate('Күте тұрыңыз, сізге админ рұқсат бергенде қосымша ашылады', text('Сұранысыңыз админге жіберілді. Рұқсат берілгенде бұл бет өзі ашылады, қайта кірудің қажеті жоқ.'), who, leave);
     timer = setTimeout(async function poll() { try { const s = await api('status'); if (s.status !== me.status) { me = s; route(); return; } } catch (e) { if (!tok.get()) return; } timer = setTimeout(poll, 20000); }, 15000);
   }
